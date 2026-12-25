@@ -116,7 +116,7 @@ class Foundation:
         self.then, self.now = float(np.mean(y[rows])), float(np.mean(y))
         self.model = TabICLClassifier(
             n_estimators=self.members, kv_cache=True, device="cpu", n_jobs=self.threads,
-            random_state=seed,
+            batch_size=1, random_state=seed,  # one member at a time: 133 inputs fill the memory
         ).fit(x.iloc[rows], y[rows])  # fmt: skip
         return self
 
@@ -136,7 +136,7 @@ class Network:
 
     def _inputs(self, table: pd.DataFrame) -> np.ndarray:
         at = positions(table[PATIENT])
-        raw = table[VITALS + LABS].to_numpy(dtype="float32")
+        raw = table[VITALS + LABS].to_numpy(dtype="float32", copy=True)
         if not hasattr(self, "never"):
             self.never = np.isnan(raw).all(axis=0)  # EtCO2 in hospital A: nothing to learn from
         raw[:, self.never] = np.nan  # so the other hospital's values meet no untrained weights

@@ -72,7 +72,8 @@ def test_the_network_cannot_look_ahead(home):
 
 def test_a_measurement_the_home_hospital_never_takes_means_nothing(home):
     """Hospital A has no EtCO2 at all; that once turned every input of the network into NaN."""
-    here, there = home.assign(EtCO2=np.nan), home.assign(EtCO2=35.0)
+    home = home.astype(dict.fromkeys(data.VITALS + data.LABS, "float32"))  # as in the files
+    here, there = home.assign(EtCO2=np.float32("nan")), home.assign(EtCO2=np.float32(35))
     model = models.Network()
     learned = model._inputs(here)
     assert np.isfinite(learned).all()
