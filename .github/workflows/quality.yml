@@ -2,8 +2,7 @@
 # if the model orders the patients of the other hospital worse than the floor.
 name: Quality
 on:
-  push:
-    paths: ["src/**", "pyproject.toml", "uv.lock", ".github/workflows/quality.yml"]
+  # On push only after the one test run: the gate scores test patients.
   workflow_dispatch:
 permissions:
   contents: read
