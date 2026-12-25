@@ -1,0 +1,37 @@
+[project]
+name = "sepsis-early-warning-ml"
+version = "0.1.0"
+description = "A sepsis warning model moves to another hospital: what it loses, whether its probabilities hold, and how many false alarms it rings"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["fastapi", "lightgbm", "numpy", "pandas", "pyarrow", "scikit-learn", "scipy", "uvicorn"]
+
+[project.optional-dependencies]
+deep = ["tabicl", "torch"]
+
+[project.scripts]
+sepsis = "sepsis_warning.cli:main"
+
+[dependency-groups]
+dev = ["httpx", "pytest", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sepsis_warning"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4"]
+
+[[tool.uv.index]] # the processor is enough, and it is a tenth of the download
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
