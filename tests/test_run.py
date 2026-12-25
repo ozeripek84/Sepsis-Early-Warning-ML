@@ -3,6 +3,7 @@
 import json
 import sys
 
+import measure
 import numpy as np
 import pandas as pd
 import pytest
@@ -67,3 +68,29 @@ def test_the_network_cannot_look_ahead(home):
     at = features.positions(home[data.PATIENT])
     cut = model.score(None, home[at < 10])
     np.testing.assert_allclose(cut, whole[at < 10], atol=1e-6)
+
+
+def test_every_number_of_the_readme_is_measured(monkeypatch, tmp_path):
+    """From the jobs to measured.json, with a simple model in the place of the slow ones."""
+    monkeypatch.setattr(measure, "RESULTS", tmp_path)
+    monkeypatch.setattr(measure, "DRAWS", 10)
+    monkeypatch.setattr(measure, "REPAIRS", 5)
+    monkeypatch.setattr(measure, "SIZES", (20, 40))
+    monkeypatch.setattr(models, "Network", lambda **settings: models.Logistic(100.0))
+    monkeypatch.setattr(models, "Foundation", lambda size: models.Logistic(1000.0))
+    monkeypatch.setattr(run, "tuned", lambda n, h: models.tuned(n) if n != "network" else {})
+    for argv in ([], ["--deep"]):
+        monkeypatch.setattr(sys, "argv", ["run", *argv])
+        run.main()
+    measure.main()
+    found = json.loads((tmp_path / "measured.json").read_text())
+    rows = found["moving"]["models"]["boosting"]
+    gap = found["moving"]["cost of moving"]["boosting"]["B"]["auc"]
+    assert gap["difference"] == pytest.approx(
+        rows["B on B"]["auc"] - rows["A on B"]["auc"], abs=2e-4
+    )
+    assert gap["low"] <= gap["difference"] <= gap["high"]
+    assert abs(found["controls"]["A"]["looks ahead"]["difference"]) < 1
+    assert set(found["repair"]["A on B"]) == {
+        "as it came", "a model of this hospital", "20", "40"
+    }  # fmt: skip

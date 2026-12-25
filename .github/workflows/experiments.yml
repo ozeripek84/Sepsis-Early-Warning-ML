@@ -62,4 +62,4 @@ jobs:
           path: |
             evals/results/
             cache/
-          retention-days: 3
+          retention-days: 1 # scores for single hours: gone after a day, and deleted once they are read

@@ -115,7 +115,7 @@ def join(files: dict[str, bytes], hospital: str) -> pd.DataFrame:
         parts.append(part)
     table = pd.concat(parts, ignore_index=True)
     small = dict.fromkeys(VITALS + LABS + ABOUT, "float32") | {HOUR: "int16", LABEL: "int8"}
-    table = table.astype(small)
+    table = table.astype({c: t for c, t in small.items() if c in table})  # new stays: no label
     table.insert(1, HOSPITAL, hospital)
     return table
 

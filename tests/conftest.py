@@ -25,6 +25,7 @@ def invent(stays: int = 300, hospital: str = "A", seed: int = 0, shift: float = 
         for c in data.VITALS:
             middle, wide = USUAL.get(c, (20, 4))
             x = r.normal(middle + shift, wide, hours) + (30 * near if c == "HR" else 0)
+            x = np.minimum(x, 100) if c == "O2Sat" else x
             part[c] = np.where(r.random(hours) < (1.0 if c == "EtCO2" else 0.1), np.nan, x)
         for c in data.LABS:
             often = 0.08 + (0.3 * near if c == "Lactate" else 0)
