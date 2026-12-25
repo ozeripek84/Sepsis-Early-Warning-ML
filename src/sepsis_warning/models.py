@@ -137,10 +137,14 @@ class Network:
     def _inputs(self, table: pd.DataFrame) -> np.ndarray:
         at = positions(table[PATIENT])
         raw = table[VITALS + LABS].to_numpy(dtype="float32")
+        if not hasattr(self, "never"):
+            self.never = np.isnan(raw).all(axis=0)  # EtCO2 in hospital A: nothing to learn from
+        raw[:, self.never] = np.nan  # so the other hospital's values meet no untrained weights
         value, ago = last_known(raw, at)
         still = table[STATIC].to_numpy(dtype="float32")
         x = np.concatenate([value, still], axis=1)
         if not hasattr(self, "middle"):
+            x[0, : len(self.never)][self.never] = 0  # a middle for the empty columns
             self.middle = np.nanmedian(x, axis=0)
             self.wide = np.nanstd(x, axis=0) + 1e-6
         x = np.clip((np.where(np.isnan(x), self.middle, x) - self.middle) / self.wide, -5, 5)

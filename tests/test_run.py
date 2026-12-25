@@ -70,6 +70,15 @@ def test_the_network_cannot_look_ahead(home):
     np.testing.assert_allclose(cut, whole[at < 10], atol=1e-6)
 
 
+def test_a_measurement_the_home_hospital_never_takes_means_nothing(home):
+    """Hospital A has no EtCO2 at all; that once turned every input of the network into NaN."""
+    here, there = home.assign(EtCO2=np.nan), home.assign(EtCO2=35.0)
+    model = models.Network()
+    learned = model._inputs(here)
+    assert np.isfinite(learned).all()
+    np.testing.assert_array_equal(model._inputs(there), learned)
+
+
 def test_every_number_of_the_readme_is_measured(monkeypatch, tmp_path):
     """From the jobs to measured.json, with a simple model in the place of the slow ones."""
     monkeypatch.setattr(measure, "RESULTS", tmp_path)

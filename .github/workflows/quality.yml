@@ -1,0 +1,40 @@
+# Trains the shipped model from PhysioNet's data, runs the commands of the README on an empty machine, and turns red
+# if the model orders the patients of the other hospital worse than the floor.
+name: Quality
+on:
+  push:
+    paths: ["src/**", "pyproject.toml", "uv.lock", ".github/workflows/quality.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  THREADS: 4
+  FLOOR: "0.60" # AUROC over hours, trained in A, test patients of B
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/cache@v6
+        with:
+          path: data/*.parquet
+          key: challenge-2019-${{ hashFiles('src/sepsis_warning/data.py') }}
+      - run: uv sync --locked
+      - run: uv run sepsis train
+      - run: uv run sepsis gate --floor "$FLOOR"
+      - name: The gate can turn red
+        run: if uv run sepsis gate --floor 0.99; then exit 1; fi
+      - run: uv run sepsis visit
+      - run: uv run sepsis recalibrate --patients 200
+      - run: uv run sepsis predict --out risk.csv && wc -l risk.csv
+      - name: The service answers and refuses
+        run: |
+          uv run sepsis serve & sleep 15
+          curl -sf http://127.0.0.1:8000/health
+          one='{"age":71,"male":true,"hours_in_hospital_before":20,"hours":[{"HR":88,"Temp":37.1,"Resp":18,"SBP":124},
+            {"HR":112,"Temp":38.6,"Resp":27,"SBP":92,"MAP":61,"Lactate":4.1,"WBC":17.5}]}'
+          curl -sf http://127.0.0.1:8000/risk -H "content-type: application/json" -d "$one" | tee answer.json
+          grep -q "Not medical advice" answer.json && grep -q '"outside_training_range":\[\]' answer.json
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/risk -H "content-type: application/json" -d "${one/112/900}")" = 422

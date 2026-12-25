@@ -44,6 +44,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--share", default="1/2")
     parser.add_argument("--settle", action="store_true")
+    parser.add_argument("--only", nargs="*", help="models to try again; the rest is kept as it is")
     args = parser.parse_args()
     if args.settle:
         return settle()
@@ -53,9 +54,13 @@ def main() -> None:
     x = {p: features.build(t) for p, t in parts.items()}
     y = {p: t[data.LABEL].to_numpy() for p, t in parts.items()}
     at = features.positions(parts["tune"][data.PATIENT])
-    tries = []
+    tries, file = [], RESULTS / f"tuning-{home}.json"
+    if args.only:
+        tries = [t for t in json.loads(file.read_text()) if t["model"] not in args.only]
 
     def judge(name: str, settings: dict, make) -> None:
+        if args.only and name not in args.only:
+            return
         start = time.perf_counter()
         score = make(**settings).fit(x["train"], y["train"], parts["train"]).score(
             x["tune"], parts["tune"]
@@ -71,16 +76,16 @@ def main() -> None:
         print(json.dumps(found), flush=True)
         RESULTS.mkdir(exist_ok=True)
         lines = ",\n".join(json.dumps(t) for t in tries)
-        (RESULTS / f"tuning-{home}.json").write_text(f"[\n{lines}\n]\n")
+        file.write_text(f"[\n{lines}\n]\n")
 
     for name, make in (("sirs", models.Sirs), ("qsofa", models.Qsofa)):
         judge(name, {}, make)
-    for alpha in (1000.0, 100.0, 10.0):
+    for alpha in (100000.0, 10000.0, 1000.0, 100.0, 10.0):
         judge("logistic", {"alpha": alpha}, models.Logistic)
     r = np.random.default_rng(1)
     for _ in range(TRIES):
         judge("boosting", {"settings": draw(r)}, models.Boosting)
-    for width, rounds in ((32, 5), (64, 5), (64, 10), (128, 5)):
+    for width, rounds in ((32, 10), (64, 10), (64, 20), (64, 40), (128, 20)):
         judge("network", {"width": width, "rounds": rounds}, models.Network)
 
 
