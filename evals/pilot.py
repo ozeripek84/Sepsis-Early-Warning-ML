@@ -42,13 +42,13 @@ def main() -> None:
     x, y = features.build(train), train[data.LABEL].to_numpy()
     new, truth = features.build(tune), tune[data.LABEL].to_numpy()
 
-    def judge(name, size, model, past) -> None:
+    def judge(name, read, model, past) -> None:
         start = time.perf_counter()
         model.fit(x.iloc[past], y[past])
         middle = time.perf_counter()
         score = model.score(new)
         rows.append({
-            "model": name, "hours read": size, "auc": round(metrics.auc(truth, score), 4),
+            "model": name, "hours read": read, "auc": round(metrics.auc(truth, score), 4),
             "fit, seconds": round(middle - start, 1),
             "score 1,000, seconds": round((time.perf_counter() - middle) / len(new) * 1000, 2),
             "peak memory, GB": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, 1),
@@ -58,11 +58,14 @@ def main() -> None:
         lines = ",\n".join(json.dumps(r) for r in rows)
         (RESULTS / f"pilot-{size}.json").write_text(f"[\n{lines}\n]\n")
 
-    settings = models.tuned("boosting A")
-    judge("LightGBM", size, models.Boosting(**settings), models.sample(y, size))
+    settings = models.tuned("boosting A")["settings"]
+    # Leaves of 3,000 hours do not fit into 3,000 hours: the smallest leaf shrinks with the sample.
+    leaf = max(5, round(settings["min_child_samples"] * size / len(y)))
+    few = settings | {"min_child_samples": leaf}
+    judge("LightGBM", size, models.Boosting(few), models.sample(y, size))
     judge("TabICLv2", size, models.Foundation(size), np.arange(len(y)))
     if size == SIZES[0]:
-        judge("LightGBM", len(y), models.Boosting(**settings), np.arange(len(y)))
+        judge("LightGBM", len(y), models.Boosting(settings), np.arange(len(y)))
 
 
 if __name__ == "__main__":

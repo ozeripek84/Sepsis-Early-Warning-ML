@@ -1,9 +1,6 @@
 [
 {"home": "A", "model": "sirs", "settings": {}, "auc": 0.6317, "utility": 0.101, "seconds": 0.0},
 {"home": "A", "model": "qsofa", "settings": {}, "auc": 0.5675, "utility": 0.0138, "seconds": 0.0},
-{"home": "A", "model": "logistic", "settings": {"alpha": 1000.0}, "auc": 0.742, "utility": 0.2933, "seconds": 9.7},
-{"home": "A", "model": "logistic", "settings": {"alpha": 100.0}, "auc": 0.7416, "utility": 0.2938, "seconds": 11.0},
-{"home": "A", "model": "logistic", "settings": {"alpha": 10.0}, "auc": 0.741, "utility": 0.2916, "seconds": 13.6},
 {"home": "A", "model": "boosting", "settings": {"settings": {"n_estimators": 200, "learning_rate": 0.05, "num_leaves": 63, "min_child_samples": 3000, "subsample": 0.5, "subsample_freq": 1, "colsample_bytree": 0.2, "reg_lambda": 100.0}}, "auc": 0.8024, "utility": 0.3955, "seconds": 15.8},
 {"home": "A", "model": "boosting", "settings": {"settings": {"n_estimators": 800, "learning_rate": 0.01, "num_leaves": 15, "min_child_samples": 3000, "subsample": 0.5, "subsample_freq": 1, "colsample_bytree": 0.2, "reg_lambda": 100.0}}, "auc": 0.7991, "utility": 0.4022, "seconds": 43.5},
 {"home": "A", "model": "boosting", "settings": {"settings": {"n_estimators": 200, "learning_rate": 0.02, "num_leaves": 31, "min_child_samples": 1000, "subsample": 0.5, "subsample_freq": 1, "colsample_bytree": 0.2, "reg_lambda": 100.0}}, "auc": 0.7944, "utility": 0.3919, "seconds": 14.6},
@@ -34,8 +31,14 @@
 {"home": "A", "model": "boosting", "settings": {"settings": {"n_estimators": 200, "learning_rate": 0.05, "num_leaves": 15, "min_child_samples": 1000, "subsample": 0.5, "subsample_freq": 1, "colsample_bytree": 0.5, "reg_lambda": 10.0}}, "auc": 0.8019, "utility": 0.4005, "seconds": 19.6},
 {"home": "A", "model": "boosting", "settings": {"settings": {"n_estimators": 800, "learning_rate": 0.02, "num_leaves": 7, "min_child_samples": 1000, "subsample": 0.8, "subsample_freq": 1, "colsample_bytree": 0.5, "reg_lambda": 0.0}}, "auc": 0.8001, "utility": 0.3975, "seconds": 67.2},
 {"home": "A", "model": "boosting", "settings": {"settings": {"n_estimators": 200, "learning_rate": 0.1, "num_leaves": 63, "min_child_samples": 200, "subsample": 0.8, "subsample_freq": 1, "colsample_bytree": 0.2, "reg_lambda": 100.0}}, "auc": 0.7912, "utility": 0.3643, "seconds": 18.7},
-{"home": "A", "model": "network", "settings": {"width": 32, "rounds": 5}, "auc": 0.5, "utility": 0.0, "seconds": 68.3},
-{"home": "A", "model": "network", "settings": {"width": 64, "rounds": 5}, "auc": 0.5, "utility": 0.0, "seconds": 89.1},
-{"home": "A", "model": "network", "settings": {"width": 64, "rounds": 10}, "auc": 0.5, "utility": 0.0, "seconds": 176.9},
-{"home": "A", "model": "network", "settings": {"width": 128, "rounds": 5}, "auc": 0.5, "utility": 0.0, "seconds": 177.1}
+{"home": "A", "model": "logistic", "settings": {"alpha": 100000.0}, "auc": 0.7176, "utility": 0.2417, "seconds": 5.1},
+{"home": "A", "model": "logistic", "settings": {"alpha": 10000.0}, "auc": 0.739, "utility": 0.2795, "seconds": 6.2},
+{"home": "A", "model": "logistic", "settings": {"alpha": 1000.0}, "auc": 0.7418, "utility": 0.2945, "seconds": 5.4},
+{"home": "A", "model": "logistic", "settings": {"alpha": 100.0}, "auc": 0.7416, "utility": 0.2942, "seconds": 6.3},
+{"home": "A", "model": "logistic", "settings": {"alpha": 10.0}, "auc": 0.7415, "utility": 0.2961, "seconds": 6.4},
+{"home": "A", "model": "network", "settings": {"width": 32, "rounds": 10}, "auc": 0.7517, "utility": 0.3024, "seconds": 48.8},
+{"home": "A", "model": "network", "settings": {"width": 64, "rounds": 10}, "auc": 0.7983, "utility": 0.403, "seconds": 71.1},
+{"home": "A", "model": "network", "settings": {"width": 64, "rounds": 20}, "auc": 0.7887, "utility": 0.3617, "seconds": 141.7},
+{"home": "A", "model": "network", "settings": {"width": 64, "rounds": 40}, "auc": 0.7462, "utility": 0.2898, "seconds": 287.1},
+{"home": "A", "model": "network", "settings": {"width": 128, "rounds": 20}, "auc": 0.7789, "utility": 0.3489, "seconds": 293.6}
 ]
