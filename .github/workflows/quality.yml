@@ -17,10 +17,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
-      - uses: actions/cache@v6
-        with:
-          path: data/*.parquet
-          key: challenge-2019-${{ hashFiles('src/sepsis_warning/data.py') }}
       - run: uv sync --locked
       - run: uv run sepsis train
       - run: uv run sepsis gate --floor "$FLOOR"
