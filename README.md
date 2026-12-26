@@ -6,10 +6,13 @@ employer's system. The data are real, public and without names; no row of them i
 A model that warns of sepsis is trained in one hospital and used in another. How much worse does it get, are its
 probabilities still right, and how many false alarms does it ring?
 
-**The short answer: the usual check hides the loss.** The model from hospital A orders the hours of B's patients as well as
+**The short answer: it gets clearly worse, and the usual check misjudges by how much.** The model from hospital A orders the hours of B's patients as well as
 those of its own (AUROC <!--=moving/models/boosting/A on B/auc:f3-->0.806<!--/--> against
 <!--=moving/models/boosting/A on A/auc:f3-->0.804<!--/-->), so it seems to travel well. But a model trained in B reaches
-<!--=moving/models/boosting/B on B/auc:f3-->0.862<!--/--> on the same patients. In the ward the difference is large:
+<!--=moving/models/boosting/B on B/auc:f3-->0.862<!--/--> on the same patients.
+From B to A the usual check errs the other way: <!--=moving/models/boosting/B on B/auc:f3-->0.862<!--/--> falls to
+<!--=moving/models/boosting/B on A/auc:f3-->0.721<!--/-->, but A's patients are harder, and the local model gets only
+<!--=moving/models/boosting/A on A/auc:f3-->0.804<!--/--> there. In the ward the difference is large:
 
 - **From A to B it goes quiet.** It warns in time for <!--=ward/boosting/A on B/caught:f0-->155<!--/--> of
   <!--=ward/boosting/A on B/with sepsis:f0-->253<!--/--> patients with sepsis; the local model warns for
@@ -342,7 +345,7 @@ and when the shipped model falls under an AUROC of 0.79 in B.
 ## Decisions, and what did not work
 
 - **Guest and local model on the same patients.** Comparing A's patients with B's mixes the model with how hard the patients
-  are. Here it would have said "nothing lost".
+  are. Here it would have said "nothing lost" in one direction and far too much in the other.
 - **The new methods did not win.** With equally few hours LightGBM is level or ahead as well, and it can read them all.
 - **Recalibration with 200 patients is not a cure.** I expected it to be.
 - **The network failed at first in A.** EtCO2 is empty there, and every input turned into "not a number". It showed because
