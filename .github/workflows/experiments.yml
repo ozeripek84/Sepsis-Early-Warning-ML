@@ -53,5 +53,4 @@ jobs:
           name: result-${{ matrix.share }}
           path: |
             evals/results/
-            cache/
-          retention-days: 1 # scores for single hours: gone after a day, and deleted once they are read
+          retention-days: 1
