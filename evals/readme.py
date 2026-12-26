@@ -151,6 +151,14 @@ def staff_gaps(m: dict) -> str:
     )
 
 
+def staff_moving(m: dict) -> str:
+    found = m["staff"]["cost of moving"]
+    return table(
+        ["Inputs of LightGBM", "lost from A to B", "lost from B to A"],
+        [[k, *(gap(v[w]) for w in "BA")] for k, v in found.items()],
+    )
+
+
 def benefit_table(m: dict) -> str:
     rows = []
     for where, lines in m["net benefit"].items():
@@ -191,7 +199,8 @@ def pilot_table(m: dict) -> str:
     return table(
         ["Model", "Hours read", "AUROC", "Reads or trains, s", "1,000 answers, s"],
         [[p["model"], f"{p['hours read']:,}", f3(p["auc"]), p["fit, seconds"],
-          p["score 1,000, seconds"]] for p in m["pilot"]],
+          p["score 1,000, seconds"]]
+         for p in sorted(m["pilot"], key=lambda p: (p["hours read"], p["model"]))],
     )  # fmt: skip
 
 
@@ -213,6 +222,7 @@ TABLES = {
     "ward": ward_table,
     "staff": staff_table,
     "staff, differences": staff_gaps,
+    "staff, moving": staff_moving,
     "net benefit": benefit_table,
     "along the stay": stay_table,
     "shift": shift_table,

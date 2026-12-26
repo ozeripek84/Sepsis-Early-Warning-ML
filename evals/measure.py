@@ -351,6 +351,17 @@ def staff(lab: Lab) -> dict:
                     "against all inputs": auc_difference(g, scores, full),
                 }
             out[f"{home} on {where}"] = found
+    out["cost of moving"] = {}  # not in the plan
+    for name in features.KINDS:
+        job = "boosting" if name == "values and pattern" else name
+        out["cost of moving"][name] = {
+            where: auc_difference(
+                lab.groups[where, "test"],
+                lab.scores(job, where, where),
+                lab.scores(job, OTHER[where], where),
+            )
+            for where in "BA"
+        }
     return out
 
 
@@ -466,6 +477,26 @@ def controls(lab: Lab) -> dict:
     return out
 
 
+def never_measured(lab: Lab) -> dict:
+    """Why the probabilities of the logistic regression are far off in B. Hospital A has no EtCO2,
+    so its weights were never learned; B has it. Asked after the test, on the tune patients of B."""
+    past = lab.table[(lab.table["part"] == "train") & (lab.table[HOSPITAL] == "A")]
+    g = lab.groups["B", "tune"]
+    model = run.make("logistic", "A").fit(features.build(past), past[LABEL].to_numpy())
+    blank = g.table.assign(EtCO2=np.float32("nan"))
+    return {"share of hours": round(float(g.y.mean()), 5)} | {
+        name: {
+            "auc": round(metrics.auc(g.y, s), 4),
+            "mean probability": round(float(s.mean()), 5),
+            "ece": round(metrics.ece(g.y, s), 5),
+        }
+        for name, s in (
+            ("as it came", model.score(features.build(g.table))),
+            ("without EtCO2", model.score(features.build(blank))),
+        )
+    }
+
+
 def costs(lab: Lab) -> dict:
     out = {}
     for name in ("logistic", "boosting", "network", "foundation"):
@@ -498,6 +529,7 @@ def main() -> None:
         ("moving", moving), ("ward", ward), ("calibration", calibration), ("repair", repair),
         ("net benefit", benefit), ("staff", staff), ("along the stay", along_the_stay),
         ("shift", shift), ("people", people), ("controls", controls), ("costs", costs),
+        ("never measured at home", never_measured),
     ):  # fmt: skip
         result[name] = part(lab)
         print(name, flush=True)

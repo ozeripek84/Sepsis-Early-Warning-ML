@@ -1,0 +1,97 @@
+{
+ "full": {
+  "A": {
+   "auc": 0.8049,
+   "ece": 0.00169,
+   "utility": 0.3528
+  },
+  "B": {
+   "auc": 0.8072,
+   "ece": 0.00386,
+   "utility": 0.2756
+  },
+  "B, recalibrated": {
+   "auc": 0.8072,
+   "ece": 0.00146,
+   "utility": 0.3061
+  },
+  "train, seconds": 27.8,
+  "size, MB": 0.98
+ },
+ "browser": {
+  "A": {
+   "auc": 0.7522,
+   "ece": 0.00261,
+   "utility": 0.2695
+  },
+  "B": {
+   "auc": 0.7703,
+   "ece": 0.00095,
+   "utility": 0.2459
+  },
+  "size, MB": 0.08
+ },
+ "visit to B": {
+  "patients": 3997,
+  "alarms per 100 patient days": 42.6,
+  "score psi": 0.187,
+  "inputs that differ": {
+   "HCO3 hours ago": 4.734,
+   "HCO3": 4.592,
+   "Chloride hours ago": 3.13,
+   "Chloride": 2.969,
+   "BaseExcess": 2.447,
+   "HCO3 change": 2.334,
+   "BaseExcess hours ago": 2.185,
+   "BaseExcess change": 1.956,
+   "Chloride change": 1.661,
+   "DBP mean": 1.48,
+   "DBP high": 1.456,
+   "DBP low": 1.436,
+   "EtCO2": 1.365,
+   "DBP": 1.196,
+   "EtCO2 change": 1.142,
+   "DBP hours ago": 1.127,
+   "TroponinI": 1.111,
+   "kinds of labs in 24 h": 0.99,
+   "PTT hours ago": 0.985,
+   "PTT": 0.938,
+   "HospAdmTime": 0.862,
+   "EtCO2 mean": 0.691,
+   "EtCO2 low": 0.691,
+   "EtCO2 high": 0.691,
+   "pH change": 0.625,
+   "FiO2 hours ago": 0.607,
+   "Hct change": 0.601,
+   "pH hours ago": 0.583,
+   "FiO2 change": 0.558,
+   "PTT change": 0.529,
+   "DBP change": 0.484,
+   "PaCO2 hours ago": 0.468,
+   "TroponinI change": 0.438,
+   "pH": 0.425,
+   "FiO2": 0.423,
+   "SaO2": 0.404,
+   "PaCO2 change": 0.401,
+   "PaCO2": 0.37,
+   "kinds of labs in 6 h": 0.368,
+   "MAP mean": 0.32,
+   "Creatinine change": 0.31,
+   "MAP low": 0.309,
+   "BUN change": 0.284,
+   "Glucose hours ago": 0.258,
+   "Hct": 0.255,
+   "MAP": 0.254
+  },
+  "result": {
+   "auc": 0.8072,
+   "utility": 0.2756,
+   "ece": 0.00386,
+   "slope": 1.244,
+   "intercept": 1.093,
+   "caught": 150,
+   "with sepsis": 253,
+   "false alarms per caught patient": 16.2
+  }
+ }
+}

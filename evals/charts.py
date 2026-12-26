@@ -35,8 +35,8 @@ def calibration(m: dict) -> str:
     size, gap, top = 250, 110, 104
     parts = [
         text(20, 30, "Are the probabilities still right in the other hospital?", 17, weight=600),
-        text(20, 50, "Hours in ten groups of equal size by predicted risk. On the line: exactly "
-             "right.", 12, SOFT),
+        text(20, 50, "LightGBM. Hours in ten groups of equal size by predicted risk. On the "
+             "line: exactly right.", 12, SOFT),
     ]  # fmt: skip
     curves = m["calibration"]
     most = max(max(b["said"], b["seen"]) for c in curves.values() for b in c["curve"]) * 1.05

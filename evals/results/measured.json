@@ -1,0 +1,1735 @@
+{
+ "test": {
+  "A": {
+   "patients": 4048,
+   "hours": 157271,
+   "with sepsis": 330,
+   "share of hours": 0.02011
+  },
+  "B": {
+   "patients": 3997,
+   "hours": 152780,
+   "with sepsis": 253,
+   "share of hours": 0.01555
+  }
+ },
+ "thresholds": [
+  0.01,
+  0.02,
+  0.03,
+  0.05,
+  0.075,
+  0.1
+ ],
+ "moving": {
+  "models": {
+   "sirs": {
+    "A on A": {
+     "auc": 0.6129,
+     "average precision": 0.0284,
+     "utility": 0.0331
+    },
+    "A on B": {
+     "auc": 0.6856,
+     "average precision": 0.0323,
+     "utility": 0.0427
+    },
+    "B on A": {
+     "auc": 0.6129,
+     "average precision": 0.0284,
+     "utility": 0.0489
+    },
+    "B on B": {
+     "auc": 0.6856,
+     "average precision": 0.0323,
+     "utility": 0.1048
+    }
+   },
+   "qsofa": {
+    "A on A": {
+     "auc": 0.5752,
+     "average precision": 0.0243,
+     "utility": -0.0094
+    },
+    "A on B": {
+     "auc": 0.5668,
+     "average precision": 0.0192,
+     "utility": -0.1478
+    },
+    "B on A": {
+     "auc": 0.5752,
+     "average precision": 0.0243,
+     "utility": 0.0077
+    },
+    "B on B": {
+     "auc": 0.5668,
+     "average precision": 0.0192,
+     "utility": 0.0202
+    }
+   },
+   "logistic": {
+    "A on A": {
+     "auc": 0.7507,
+     "average precision": 0.0708,
+     "utility": 0.2712,
+     "ece": 0.00204,
+     "mean probability": 0.02208,
+     "slope": 1.079,
+     "intercept": 0.173
+    },
+    "A on B": {
+     "auc": 0.7531,
+     "average precision": 0.0496,
+     "utility": 0.1617,
+     "ece": 0.09314,
+     "mean probability": 0.10869,
+     "slope": 0.262,
+     "intercept": -3.462
+    },
+    "B on A": {
+     "auc": 0.6781,
+     "average precision": 0.0434,
+     "utility": 0.1147,
+     "ece": 0.00719,
+     "mean probability": 0.02318,
+     "slope": 0.61,
+     "intercept": -1.485
+    },
+    "B on B": {
+     "auc": 0.7975,
+     "average precision": 0.0886,
+     "utility": 0.3086,
+     "ece": 0.00213,
+     "mean probability": 0.01426,
+     "slope": 1.03,
+     "intercept": 0.202
+    }
+   },
+   "boosting": {
+    "A on A": {
+     "auc": 0.8036,
+     "average precision": 0.0903,
+     "utility": 0.3569,
+     "ece": 0.00165,
+     "mean probability": 0.02175,
+     "slope": 1.04,
+     "intercept": 0.044
+    },
+    "A on B": {
+     "auc": 0.8057,
+     "average precision": 0.0826,
+     "utility": 0.2791,
+     "ece": 0.0039,
+     "mean probability": 0.01311,
+     "slope": 1.256,
+     "intercept": 1.151
+    },
+    "B on A": {
+     "auc": 0.7205,
+     "average precision": 0.0569,
+     "utility": 0.1769,
+     "ece": 0.01114,
+     "mean probability": 0.02829,
+     "slope": 0.633,
+     "intercept": -1.491
+    },
+    "B on B": {
+     "auc": 0.8622,
+     "average precision": 0.1236,
+     "utility": 0.4337,
+     "ece": 0.00173,
+     "mean probability": 0.01446,
+     "slope": 0.976,
+     "intercept": 0.0
+    }
+   },
+   "network": {
+    "A on A": {
+     "auc": 0.7976,
+     "average precision": 0.0817,
+     "utility": 0.3618,
+     "ece": 0.00466,
+     "mean probability": 0.02275,
+     "slope": 0.832,
+     "intercept": -0.65
+    },
+    "A on B": {
+     "auc": 0.7797,
+     "average precision": 0.0539,
+     "utility": 0.2586,
+     "ece": 0.00586,
+     "mean probability": 0.01649,
+     "slope": 0.729,
+     "intercept": -0.995
+    },
+    "B on A": {
+     "auc": 0.6813,
+     "average precision": 0.0477,
+     "utility": 0.1183,
+     "ece": 0.02294,
+     "mean probability": 0.0288,
+     "slope": 0.364,
+     "intercept": -2.298
+    },
+    "B on B": {
+     "auc": 0.8285,
+     "average precision": 0.0975,
+     "utility": 0.3316,
+     "ece": 0.00617,
+     "mean probability": 0.01549,
+     "slope": 0.706,
+     "intercept": -0.951
+    }
+   },
+   "foundation": {
+    "A on A": {
+     "auc": 0.7739,
+     "average precision": 0.0687,
+     "utility": 0.2857,
+     "ece": 0.00907,
+     "mean probability": 0.01104,
+     "slope": 0.671,
+     "intercept": -0.63
+    },
+    "A on B": {
+     "auc": 0.7747,
+     "average precision": 0.0587,
+     "utility": 0.1943,
+     "ece": 0.00989,
+     "mean probability": 0.00566,
+     "slope": 0.95,
+     "intercept": 0.807
+    },
+    "B on A": {
+     "auc": 0.6941,
+     "average precision": 0.0423,
+     "utility": 0.1438,
+     "ece": 0.01444,
+     "mean probability": 0.00567,
+     "slope": 0.484,
+     "intercept": -1.135
+    },
+    "B on B": {
+     "auc": 0.8279,
+     "average precision": 0.0933,
+     "utility": 0.3518,
+     "ece": 0.0103,
+     "mean probability": 0.00525,
+     "slope": 0.648,
+     "intercept": -0.297
+    }
+   },
+   "both hospitals": {
+    "AB on A": {
+     "auc": 0.802,
+     "utility": 0.3554,
+     "ece": 0.00175
+    },
+    "AB on B": {
+     "auc": 0.8621,
+     "utility": 0.417,
+     "ece": 0.00283
+    }
+   }
+  },
+  "cost of moving": {
+   "logistic": {
+    "A": {
+     "auc": {
+      "difference": 0.0726,
+      "low": 0.0552,
+      "high": 0.091
+     },
+     "utility": {
+      "difference": 0.1565,
+      "low": 0.1208,
+      "high": 0.1934
+     }
+    },
+    "B": {
+     "auc": {
+      "difference": 0.0444,
+      "low": 0.0255,
+      "high": 0.0626
+     },
+     "utility": {
+      "difference": 0.1469,
+      "low": 0.1017,
+      "high": 0.1922
+     }
+    }
+   },
+   "boosting": {
+    "A": {
+     "auc": {
+      "difference": 0.0831,
+      "low": 0.0659,
+      "high": 0.1029
+     },
+     "utility": {
+      "difference": 0.1801,
+      "low": 0.1378,
+      "high": 0.2282
+     }
+    },
+    "B": {
+     "auc": {
+      "difference": 0.0565,
+      "low": 0.0404,
+      "high": 0.0728
+     },
+     "utility": {
+      "difference": 0.1546,
+      "low": 0.1094,
+      "high": 0.1985
+     }
+    }
+   },
+   "network": {
+    "A": {
+     "auc": {
+      "difference": 0.1163,
+      "low": 0.0954,
+      "high": 0.137
+     },
+     "utility": {
+      "difference": 0.2435,
+      "low": 0.199,
+      "high": 0.2886
+     }
+    },
+    "B": {
+     "auc": {
+      "difference": 0.0488,
+      "low": 0.0266,
+      "high": 0.0707
+     },
+     "utility": {
+      "difference": 0.073,
+      "low": 0.024,
+      "high": 0.1198
+     }
+    }
+   },
+   "foundation": {
+    "A": {
+     "auc": {
+      "difference": 0.0798,
+      "low": 0.0594,
+      "high": 0.1015
+     },
+     "utility": {
+      "difference": 0.1418,
+      "low": 0.1011,
+      "high": 0.1856
+     }
+    },
+    "B": {
+     "auc": {
+      "difference": 0.0532,
+      "low": 0.0327,
+      "high": 0.0749
+     },
+     "utility": {
+      "difference": 0.1575,
+      "low": 0.1071,
+      "high": 0.2037
+     }
+    }
+   }
+  },
+  "against LightGBM": {
+   "sirs": {
+    "A on A": {
+     "difference": -0.1907,
+     "low": -0.214,
+     "high": -0.1672
+    },
+    "A on B": {
+     "difference": -0.1201,
+     "low": -0.146,
+     "high": -0.095
+    },
+    "B on A": {
+     "difference": -0.1076,
+     "low": -0.132,
+     "high": -0.0813
+    },
+    "B on B": {
+     "difference": -0.1766,
+     "low": -0.2008,
+     "high": -0.1532
+    }
+   },
+   "qsofa": {
+    "A on A": {
+     "difference": -0.2285,
+     "low": -0.252,
+     "high": -0.2073
+    },
+    "A on B": {
+     "difference": -0.2388,
+     "low": -0.2644,
+     "high": -0.212
+    },
+    "B on A": {
+     "difference": -0.1453,
+     "low": -0.1723,
+     "high": -0.1203
+    },
+    "B on B": {
+     "difference": -0.2953,
+     "low": -0.3209,
+     "high": -0.2692
+    }
+   },
+   "logistic": {
+    "A on A": {
+     "difference": -0.053,
+     "low": -0.0693,
+     "high": -0.0386
+    },
+    "A on B": {
+     "difference": -0.0526,
+     "low": -0.0736,
+     "high": -0.0304
+    },
+    "B on A": {
+     "difference": -0.0424,
+     "low": -0.0616,
+     "high": -0.0235
+    },
+    "B on B": {
+     "difference": -0.0647,
+     "low": -0.0817,
+     "high": -0.048
+    }
+   },
+   "network": {
+    "A on A": {
+     "difference": -0.0061,
+     "low": -0.0181,
+     "high": 0.0058
+    },
+    "A on B": {
+     "difference": -0.026,
+     "low": -0.0425,
+     "high": -0.0087
+    },
+    "B on A": {
+     "difference": -0.0392,
+     "low": -0.0582,
+     "high": -0.021
+    },
+    "B on B": {
+     "difference": -0.0337,
+     "low": -0.0471,
+     "high": -0.0204
+    }
+   },
+   "foundation": {
+    "A on A": {
+     "difference": -0.0297,
+     "low": -0.0404,
+     "high": -0.0202
+    },
+    "A on B": {
+     "difference": -0.0309,
+     "low": -0.0459,
+     "high": -0.0172
+    },
+    "B on A": {
+     "difference": -0.0264,
+     "low": -0.0407,
+     "high": -0.0124
+    },
+    "B on B": {
+     "difference": -0.0343,
+     "low": -0.0474,
+     "high": -0.0226
+    }
+   },
+   "both hospitals": {
+    "A on A": {
+     "difference": -0.0016,
+     "low": -0.0069,
+     "high": 0.0033
+    },
+    "A on B": {
+     "difference": 0.0565,
+     "low": 0.0449,
+     "high": 0.069
+    },
+    "B on A": {
+     "difference": 0.0815,
+     "low": 0.0665,
+     "high": 0.0982
+    },
+    "B on B": {
+     "difference": -0.0001,
+     "low": -0.0067,
+     "high": 0.0066
+    }
+   }
+  }
+ },
+ "ward": {
+  "sirs": {
+   "A on A": {
+    "patients": 4048.0,
+    "with sepsis": 330.0,
+    "caught": 272.0,
+    "alarms": 13654.0,
+    "false alarms": 13096.0,
+    "alarms per 100 patient days": 208.36,
+    "false alarms per caught patient": 48.15,
+    "hours before the onset, median": 8.0,
+    "patients without sepsis and with an alarm": 0.79
+   },
+   "A on B": {
+    "patients": 3997.0,
+    "with sepsis": 253.0,
+    "caught": 212.0,
+    "alarms": 10315.0,
+    "false alarms": 9911.0,
+    "alarms per 100 patient days": 162.04,
+    "false alarms per caught patient": 46.75,
+    "hours before the onset, median": 7.0,
+    "patients without sepsis and with an alarm": 0.67
+   },
+   "B on A": {
+    "patients": 4048.0,
+    "with sepsis": 330.0,
+    "caught": 160.0,
+    "alarms": 5009.0,
+    "false alarms": 4760.0,
+    "alarms per 100 patient days": 76.44,
+    "false alarms per caught patient": 29.75,
+    "hours before the onset, median": 5.0,
+    "patients without sepsis and with an alarm": 0.43
+   },
+   "B on B": {
+    "patients": 3997.0,
+    "with sepsis": 253.0,
+    "caught": 118.0,
+    "alarms": 3025.0,
+    "false alarms": 2837.0,
+    "alarms per 100 patient days": 47.52,
+    "false alarms per caught patient": 24.04,
+    "hours before the onset, median": 5.0,
+    "patients without sepsis and with an alarm": 0.26
+   }
+  },
+  "boosting": {
+   "A on A": {
+    "patients": 4048.0,
+    "with sepsis": 330.0,
+    "caught": 269.2,
+    "alarms": 6786.0,
+    "false alarms": 6223.0,
+    "alarms per 100 patient days": 103.56,
+    "false alarms per caught patient": 23.07,
+    "hours before the onset, median": 8.0,
+    "patients without sepsis and with an alarm": 0.38
+   },
+   "A on B": {
+    "patients": 3997.0,
+    "with sepsis": 253.0,
+    "caught": 155.4,
+    "alarms": 2985.2,
+    "false alarms": 2694.2,
+    "alarms per 100 patient days": 46.89,
+    "false alarms per caught patient": 17.27,
+    "hours before the onset, median": 7.0,
+    "patients without sepsis and with an alarm": 0.21
+   },
+   "B on A": {
+    "patients": 4048.0,
+    "with sepsis": 330.0,
+    "caught": 295.4,
+    "alarms": 12219.2,
+    "false alarms": 11603.2,
+    "alarms per 100 patient days": 186.47,
+    "false alarms per caught patient": 39.27,
+    "hours before the onset, median": 8.0,
+    "patients without sepsis and with an alarm": 0.76
+   },
+   "B on B": {
+    "patients": 3997.0,
+    "with sepsis": 253.0,
+    "caught": 217.6,
+    "alarms": 5120.0,
+    "false alarms": 4660.4,
+    "alarms per 100 patient days": 80.43,
+    "false alarms per caught patient": 21.39,
+    "hours before the onset, median": 7.0,
+    "patients without sepsis and with an alarm": 0.34
+   }
+  }
+ },
+ "calibration": {
+  "A on A": {
+   "curve": [
+    {
+     "said": 0.00187,
+     "seen": 0.00045,
+     "n": 15728
+    },
+    {
+     "said": 0.00349,
+     "seen": 0.00229,
+     "n": 15727
+    },
+    {
+     "said": 0.00521,
+     "seen": 0.00375,
+     "n": 15727
+    },
+    {
+     "said": 0.00732,
+     "seen": 0.00572,
+     "n": 15727
+    },
+    {
+     "said": 0.00999,
+     "seen": 0.00846,
+     "n": 15727
+    },
+    {
+     "said": 0.01342,
+     "seen": 0.01291,
+     "n": 15727
+    },
+    {
+     "said": 0.01851,
+     "seen": 0.01787,
+     "n": 15727
+    },
+    {
+     "said": 0.02619,
+     "seen": 0.02442,
+     "n": 15727
+    },
+    {
+     "said": 0.04026,
+     "seen": 0.03904,
+     "n": 15727
+    },
+    {
+     "said": 0.09169,
+     "seen": 0.08616,
+     "n": 15727
+    }
+   ],
+   "truth": 0.02011
+  },
+  "A on B": {
+   "curve": [
+    {
+     "said": 0.00204,
+     "seen": 0.00072,
+     "n": 15278
+    },
+    {
+     "said": 0.00348,
+     "seen": 0.00229,
+     "n": 15278
+    },
+    {
+     "said": 0.00468,
+     "seen": 0.00183,
+     "n": 15278
+    },
+    {
+     "said": 0.00587,
+     "seen": 0.00465,
+     "n": 15278
+    },
+    {
+     "said": 0.00733,
+     "seen": 0.00635,
+     "n": 15278
+    },
+    {
+     "said": 0.00925,
+     "seen": 0.01073,
+     "n": 15278
+    },
+    {
+     "said": 0.01154,
+     "seen": 0.0146,
+     "n": 15278
+    },
+    {
+     "said": 0.01534,
+     "seen": 0.01551,
+     "n": 15278
+    },
+    {
+     "said": 0.0224,
+     "seen": 0.02618,
+     "n": 15278
+    },
+    {
+     "said": 0.05015,
+     "seen": 0.07265,
+     "n": 15278
+    }
+   ],
+   "truth": 0.01555
+  },
+  "B on A": {
+   "curve": [
+    {
+     "said": 0.00218,
+     "seen": 0.00229,
+     "n": 15728
+    },
+    {
+     "said": 0.00372,
+     "seen": 0.00515,
+     "n": 15727
+    },
+    {
+     "said": 0.00538,
+     "seen": 0.00731,
+     "n": 15727
+    },
+    {
+     "said": 0.00756,
+     "seen": 0.01145,
+     "n": 15727
+    },
+    {
+     "said": 0.0106,
+     "seen": 0.01405,
+     "n": 15727
+    },
+    {
+     "said": 0.01508,
+     "seen": 0.01799,
+     "n": 15727
+    },
+    {
+     "said": 0.02177,
+     "seen": 0.02092,
+     "n": 15727
+    },
+    {
+     "said": 0.03278,
+     "seen": 0.02842,
+     "n": 15727
+    },
+    {
+     "said": 0.05281,
+     "seen": 0.0337,
+     "n": 15727
+    },
+    {
+     "said": 0.12992,
+     "seen": 0.05977,
+     "n": 15727
+    }
+   ],
+   "truth": 0.02011
+  },
+  "B on B": {
+   "curve": [
+    {
+     "said": 0.00131,
+     "seen": 0.00033,
+     "n": 15278
+    },
+    {
+     "said": 0.00191,
+     "seen": 0.00052,
+     "n": 15278
+    },
+    {
+     "said": 0.00247,
+     "seen": 0.00203,
+     "n": 15278
+    },
+    {
+     "said": 0.00317,
+     "seen": 0.00367,
+     "n": 15278
+    },
+    {
+     "said": 0.00403,
+     "seen": 0.00419,
+     "n": 15278
+    },
+    {
+     "said": 0.00522,
+     "seen": 0.00563,
+     "n": 15278
+    },
+    {
+     "said": 0.00724,
+     "seen": 0.00727,
+     "n": 15278
+    },
+    {
+     "said": 0.01126,
+     "seen": 0.0125,
+     "n": 15278
+    },
+    {
+     "said": 0.02158,
+     "seen": 0.02553,
+     "n": 15278
+    },
+    {
+     "said": 0.08579,
+     "seen": 0.09386,
+     "n": 15278
+    }
+   ],
+   "truth": 0.01555
+  }
+ },
+ "repair": {
+  "B on A": {
+   "as it came": {
+    "ece": 0.01082,
+    "loss": 0.0955,
+    "utility": 0.1689
+   },
+   "a model of this hospital": {
+    "ece": 0.00169,
+    "loss": 0.0854,
+    "utility": 0.3528
+   },
+   "50": {
+    "ece, intercept": {
+     "mean": 0.0107,
+     "low": 0.00737,
+     "high": 0.0192
+    },
+    "ece, slope and intercept": {
+     "mean": 0.01026,
+     "low": 0.00315,
+     "high": 0.01931
+    },
+    "loss, intercept": {
+     "mean": 0.0965,
+     "low": 0.0941,
+     "high": 0.10346
+    },
+    "loss, slope and intercept": {
+     "mean": 0.0971,
+     "low": 0.09234,
+     "high": 0.10788
+    },
+    "utility, new cut": {
+     "mean": 0.1323,
+     "low": -0.04638,
+     "high": 0.19946
+    },
+    "draws without sepsis": 0
+   },
+   "100": {
+    "ece, intercept": {
+     "mean": 0.00951,
+     "low": 0.00727,
+     "high": 0.01569
+    },
+    "ece, slope and intercept": {
+     "mean": 0.0072,
+     "low": 0.00256,
+     "high": 0.01485
+    },
+    "loss, intercept": {
+     "mean": 0.09551,
+     "low": 0.09411,
+     "high": 0.09969
+    },
+    "loss, slope and intercept": {
+     "mean": 0.09421,
+     "low": 0.09223,
+     "high": 0.09817
+    },
+    "utility, new cut": {
+     "mean": 0.15781,
+     "low": 0.07252,
+     "high": 0.19796
+    },
+    "draws without sepsis": 0
+   },
+   "200": {
+    "ece, intercept": {
+     "mean": 0.00855,
+     "low": 0.00728,
+     "high": 0.01139
+    },
+    "ece, slope and intercept": {
+     "mean": 0.00485,
+     "low": 0.00187,
+     "high": 0.00971
+    },
+    "loss, intercept": {
+     "mean": 0.09464,
+     "low": 0.09409,
+     "high": 0.09618
+    },
+    "loss, slope and intercept": {
+     "mean": 0.09293,
+     "low": 0.09214,
+     "high": 0.09473
+    },
+    "utility, new cut": {
+     "mean": 0.17482,
+     "low": 0.1235,
+     "high": 0.19954
+    },
+    "draws without sepsis": 0
+   },
+   "500": {
+    "ece, intercept": {
+     "mean": 0.00827,
+     "low": 0.00727,
+     "high": 0.01005
+    },
+    "ece, slope and intercept": {
+     "mean": 0.0036,
+     "low": 0.00158,
+     "high": 0.00698
+    },
+    "loss, intercept": {
+     "mean": 0.09436,
+     "low": 0.0941,
+     "high": 0.0952
+    },
+    "loss, slope and intercept": {
+     "mean": 0.09246,
+     "low": 0.0921,
+     "high": 0.09328
+    },
+    "utility, new cut": {
+     "mean": 0.18519,
+     "low": 0.15981,
+     "high": 0.19847
+    },
+    "draws without sepsis": 0
+   },
+   "1000": {
+    "ece, intercept": {
+     "mean": 0.00814,
+     "low": 0.00731,
+     "high": 0.00896
+    },
+    "ece, slope and intercept": {
+     "mean": 0.00281,
+     "low": 0.00146,
+     "high": 0.00461
+    },
+    "loss, intercept": {
+     "mean": 0.09425,
+     "low": 0.0941,
+     "high": 0.0946
+    },
+    "loss, slope and intercept": {
+     "mean": 0.09227,
+     "low": 0.09209,
+     "high": 0.09264
+    },
+    "utility, new cut": {
+     "mean": 0.19053,
+     "low": 0.1752,
+     "high": 0.19962
+    },
+    "draws without sepsis": 0
+   }
+  },
+  "A on B": {
+   "as it came": {
+    "ece": 0.00386,
+    "loss": 0.06999,
+    "utility": 0.2756
+   },
+   "a model of this hospital": {
+    "ece": 0.00172,
+    "loss": 0.06406,
+    "utility": 0.4339
+   },
+   "50": {
+    "ece, intercept": {
+     "mean": 0.00735,
+     "low": 0.0031,
+     "high": 0.01603
+    },
+    "ece, slope and intercept": {
+     "mean": 0.01089,
+     "low": 0.003,
+     "high": 0.02504
+    },
+    "loss, intercept": {
+     "mean": 0.07194,
+     "low": 0.06982,
+     "high": 0.07783
+    },
+    "loss, slope and intercept": {
+     "mean": 0.07728,
+     "low": 0.06984,
+     "high": 0.09179
+    },
+    "utility, new cut": {
+     "mean": 0.21872,
+     "low": 0.03375,
+     "high": 0.30447
+    },
+    "draws without sepsis": 10
+   },
+   "100": {
+    "ece, intercept": {
+     "mean": 0.00611,
+     "low": 0.00306,
+     "high": 0.01489
+    },
+    "ece, slope and intercept": {
+     "mean": 0.00761,
+     "low": 0.00212,
+     "high": 0.01689
+    },
+    "loss, intercept": {
+     "mean": 0.07121,
+     "low": 0.0698,
+     "high": 0.07512
+    },
+    "loss, slope and intercept": {
+     "mean": 0.07264,
+     "low": 0.06952,
+     "high": 0.07931
+    },
+    "utility, new cut": {
+     "mean": 0.24813,
+     "low": 0.0644,
+     "high": 0.3075
+    },
+    "draws without sepsis": 0
+   },
+   "200": {
+    "ece, intercept": {
+     "mean": 0.00436,
+     "low": 0.00299,
+     "high": 0.00769
+    },
+    "ece, slope and intercept": {
+     "mean": 0.00502,
+     "low": 0.0015,
+     "high": 0.00971
+    },
+    "loss, intercept": {
+     "mean": 0.07032,
+     "low": 0.06979,
+     "high": 0.0719
+    },
+    "loss, slope and intercept": {
+     "mean": 0.07084,
+     "low": 0.06942,
+     "high": 0.07316
+    },
+    "utility, new cut": {
+     "mean": 0.27311,
+     "low": 0.17933,
+     "high": 0.30754
+    },
+    "draws without sepsis": 0
+   },
+   "500": {
+    "ece, intercept": {
+     "mean": 0.00365,
+     "low": 0.00298,
+     "high": 0.00508
+    },
+    "ece, slope and intercept": {
+     "mean": 0.00326,
+     "low": 0.00131,
+     "high": 0.00568
+    },
+    "loss, intercept": {
+     "mean": 0.07,
+     "low": 0.06978,
+     "high": 0.0705
+    },
+    "loss, slope and intercept": {
+     "mean": 0.06989,
+     "low": 0.06941,
+     "high": 0.07089
+    },
+    "utility, new cut": {
+     "mean": 0.29401,
+     "low": 0.25737,
+     "high": 0.30816
+    },
+    "draws without sepsis": 0
+   },
+   "1000": {
+    "ece, intercept": {
+     "mean": 0.00332,
+     "low": 0.00298,
+     "high": 0.00424
+    },
+    "ece, slope and intercept": {
+     "mean": 0.00249,
+     "low": 0.00117,
+     "high": 0.00425
+    },
+    "loss, intercept": {
+     "mean": 0.06988,
+     "low": 0.06978,
+     "high": 0.07017
+    },
+    "loss, slope and intercept": {
+     "mean": 0.06962,
+     "low": 0.0694,
+     "high": 0.07003
+    },
+    "utility, new cut": {
+     "mean": 0.29953,
+     "low": 0.28701,
+     "high": 0.30913
+    },
+    "draws without sepsis": 0
+   }
+  }
+ },
+ "net benefit": {
+  "A": {
+   "a model of this hospital": [
+    13.153,
+    9.215,
+    6.746,
+    3.775,
+    1.998,
+    1.232
+   ],
+   "the model of the other hospital": [
+    11.452,
+    6.469,
+    3.438,
+    0.056,
+    -1.363,
+    -1.958
+   ],
+   "an alarm in every hour": [
+    10.207,
+    0.108,
+    -10.201,
+    -31.468,
+    -59.345,
+    -88.772
+   ],
+   "the other hospital's, recalibrated": [
+    11.779,
+    6.461,
+    3.484,
+    1.217,
+    0.307,
+    -0.035
+   ]
+  },
+  "B": {
+   "a model of this hospital": [
+    10.276,
+    8.026,
+    6.634,
+    4.445,
+    2.796,
+    1.828
+   ],
+   "the model of the other hospital": [
+    9.036,
+    5.945,
+    4.346,
+    2.2,
+    0.953,
+    0.404
+   ],
+   "an alarm in every hour": [
+    5.608,
+    -4.539,
+    -14.895,
+    -36.261,
+    -64.268,
+    -93.831
+   ],
+   "the other hospital's, recalibrated": [
+    9.095,
+    5.956,
+    4.486,
+    2.595,
+    1.317,
+    0.652
+   ]
+  }
+ },
+ "staff": {
+  "A on A": {
+   "values and pattern": {
+    "auc": 0.8036
+   },
+   "values, gaps visible": {
+    "auc": 0.7882,
+    "against all inputs": {
+     "difference": -0.0154,
+     "low": -0.0198,
+     "high": -0.0109
+    }
+   },
+   "values, gaps filled": {
+    "auc": 0.7875,
+    "against all inputs": {
+     "difference": -0.0161,
+     "low": -0.0243,
+     "high": -0.0081
+    }
+   },
+   "pattern only": {
+    "auc": 0.713,
+    "against all inputs": {
+     "difference": -0.0907,
+     "low": -0.1113,
+     "high": -0.071
+    }
+   }
+  },
+  "A on B": {
+   "values and pattern": {
+    "auc": 0.8057
+   },
+   "values, gaps visible": {
+    "auc": 0.7953,
+    "against all inputs": {
+     "difference": -0.0104,
+     "low": -0.0158,
+     "high": -0.0042
+    }
+   },
+   "values, gaps filled": {
+    "auc": 0.7917,
+    "against all inputs": {
+     "difference": -0.014,
+     "low": -0.0217,
+     "high": -0.0057
+    }
+   },
+   "pattern only": {
+    "auc": 0.6648,
+    "against all inputs": {
+     "difference": -0.1408,
+     "low": -0.1687,
+     "high": -0.112
+    }
+   }
+  },
+  "B on A": {
+   "values and pattern": {
+    "auc": 0.7205
+   },
+   "values, gaps visible": {
+    "auc": 0.7129,
+    "against all inputs": {
+     "difference": -0.0076,
+     "low": -0.0186,
+     "high": 0.0029
+    }
+   },
+   "values, gaps filled": {
+    "auc": 0.7115,
+    "against all inputs": {
+     "difference": -0.009,
+     "low": -0.0201,
+     "high": 0.001
+    }
+   },
+   "pattern only": {
+    "auc": 0.6324,
+    "against all inputs": {
+     "difference": -0.088,
+     "low": -0.1128,
+     "high": -0.0648
+    }
+   }
+  },
+  "B on B": {
+   "values and pattern": {
+    "auc": 0.8622
+   },
+   "values, gaps visible": {
+    "auc": 0.8522,
+    "against all inputs": {
+     "difference": -0.01,
+     "low": -0.0148,
+     "high": -0.0055
+    }
+   },
+   "values, gaps filled": {
+    "auc": 0.8419,
+    "against all inputs": {
+     "difference": -0.0203,
+     "low": -0.0272,
+     "high": -0.0138
+    }
+   },
+   "pattern only": {
+    "auc": 0.7609,
+    "against all inputs": {
+     "difference": -0.1013,
+     "low": -0.124,
+     "high": -0.0785
+    }
+   }
+  },
+  "cost of moving": {
+   "values and pattern": {
+    "B": {
+     "difference": 0.0565,
+     "low": 0.0404,
+     "high": 0.0728
+    },
+    "A": {
+     "difference": 0.0831,
+     "low": 0.0659,
+     "high": 0.1029
+    }
+   },
+   "values, gaps visible": {
+    "B": {
+     "difference": 0.0569,
+     "low": 0.04,
+     "high": 0.0729
+    },
+    "A": {
+     "difference": 0.0753,
+     "low": 0.0572,
+     "high": 0.0951
+    }
+   },
+   "values, gaps filled": {
+    "B": {
+     "difference": 0.0502,
+     "low": 0.0311,
+     "high": 0.0679
+    },
+    "A": {
+     "difference": 0.076,
+     "low": 0.059,
+     "high": 0.0942
+    }
+   },
+   "pattern only": {
+    "B": {
+     "difference": 0.0961,
+     "low": 0.0758,
+     "high": 0.1188
+    },
+    "A": {
+     "difference": 0.0805,
+     "low": 0.0563,
+     "high": 0.105
+    }
+   }
+  }
+ },
+ "along the stay": {
+  "A on A": [
+   {
+    "hours": "1 to 12",
+    "auc": 0.7617,
+    "truth": 0.01573,
+    "said": 0.01755
+   },
+   {
+    "hours": "13 to 24",
+    "auc": 0.7824,
+    "truth": 0.01298,
+    "said": 0.01513
+   },
+   {
+    "hours": "25 to 48",
+    "auc": 0.8056,
+    "truth": 0.01148,
+    "said": 0.0207
+   },
+   {
+    "hours": "49 to 96",
+    "auc": 0.6753,
+    "truth": 0.06653,
+    "said": 0.04711
+   },
+   {
+    "hours": "from 97",
+    "auc": 0.5929,
+    "truth": 0.14067,
+    "said": 0.08996
+   }
+  ],
+  "A on B": [
+   {
+    "hours": "1 to 12",
+    "auc": 0.7335,
+    "truth": 0.01547,
+    "said": 0.0123
+   },
+   {
+    "hours": "13 to 24",
+    "auc": 0.7621,
+    "truth": 0.00716,
+    "said": 0.0096
+   },
+   {
+    "hours": "25 to 48",
+    "auc": 0.8183,
+    "truth": 0.0079,
+    "said": 0.01199
+   },
+   {
+    "hours": "49 to 96",
+    "auc": 0.7428,
+    "truth": 0.05544,
+    "said": 0.02433
+   },
+   {
+    "hours": "from 97",
+    "auc": 0.671,
+    "truth": 0.08972,
+    "said": 0.04366
+   }
+  ],
+  "B on A": [
+   {
+    "hours": "1 to 12",
+    "auc": 0.6127,
+    "truth": 0.01573,
+    "said": 0.02859
+   },
+   {
+    "hours": "13 to 24",
+    "auc": 0.6961,
+    "truth": 0.01298,
+    "said": 0.02201
+   },
+   {
+    "hours": "25 to 48",
+    "auc": 0.7607,
+    "truth": 0.01148,
+    "said": 0.02698
+   },
+   {
+    "hours": "49 to 96",
+    "auc": 0.6474,
+    "truth": 0.06653,
+    "said": 0.04397
+   },
+   {
+    "hours": "from 97",
+    "auc": 0.6368,
+    "truth": 0.14067,
+    "said": 0.06601
+   }
+  ],
+  "B on B": [
+   {
+    "hours": "1 to 12",
+    "auc": 0.833,
+    "truth": 0.01547,
+    "said": 0.01129
+   },
+   {
+    "hours": "13 to 24",
+    "auc": 0.8273,
+    "truth": 0.00716,
+    "said": 0.0082
+   },
+   {
+    "hours": "25 to 48",
+    "auc": 0.8566,
+    "truth": 0.0079,
+    "said": 0.01273
+   },
+   {
+    "hours": "49 to 96",
+    "auc": 0.8072,
+    "truth": 0.05544,
+    "said": 0.03668
+   },
+   {
+    "hours": "from 97",
+    "auc": 0.741,
+    "truth": 0.08972,
+    "said": 0.07115
+   }
+  ]
+ },
+ "shift": {
+  "highest": {
+   "HCO3": 4.885,
+   "HCO3 hours ago": 4.763,
+   "Chloride hours ago": 3.331,
+   "Chloride": 3.215,
+   "HCO3 change": 2.662,
+   "BaseExcess": 2.632,
+   "BaseExcess hours ago": 2.192,
+   "BaseExcess change": 2.042,
+   "Chloride change": 1.941,
+   "DBP mean": 1.481
+  },
+  "over 0.25": {
+   "values": {
+    "inputs": 34,
+    "of": 96
+   },
+   "pattern": {
+    "inputs": 11,
+    "of": 37
+   }
+  },
+  "scores of the model of A": {
+   "in the other hospital": 0.26,
+   "other patients at home": 0.001
+  },
+  "scores of the model of B": {
+   "in the other hospital": 0.612,
+   "other patients at home": 0.001
+  }
+ },
+ "people": {
+  "A on A": {
+   "under 50": {
+    "auc": 0.8308,
+    "patients": 858,
+    "with sepsis": 72,
+    "caught": 0.8472,
+    "healthy with an alarm": 0.3461
+   },
+   "50 to 69": {
+    "auc": 0.8224,
+    "patients": 1645,
+    "with sepsis": 138,
+    "caught": 0.8116,
+    "healthy with an alarm": 0.349
+   },
+   "70 and older": {
+    "auc": 0.7679,
+    "patients": 1545,
+    "with sepsis": 120,
+    "caught": 0.75,
+    "healthy with an alarm": 0.3775
+   },
+   "women": {
+    "auc": 0.7818,
+    "patients": 1709,
+    "with sepsis": 132,
+    "caught": 0.7576,
+    "healthy with an alarm": 0.3557
+   },
+   "men": {
+    "auc": 0.8198,
+    "patients": 2339,
+    "with sepsis": 198,
+    "caught": 0.8232,
+    "healthy with an alarm": 0.362
+   }
+  },
+  "A on B": {
+   "under 50": {
+    "auc": 0.8152,
+    "patients": 947,
+    "with sepsis": 55,
+    "caught": 0.5455,
+    "healthy with an alarm": 0.1334
+   },
+   "50 to 69": {
+    "auc": 0.7963,
+    "patients": 1794,
+    "with sepsis": 116,
+    "caught": 0.5948,
+    "healthy with an alarm": 0.2068
+   },
+   "70 and older": {
+    "auc": 0.8178,
+    "patients": 1256,
+    "with sepsis": 82,
+    "caught": 0.622,
+    "healthy with an alarm": 0.1848
+   },
+   "women": {
+    "auc": 0.8136,
+    "patients": 1857,
+    "with sepsis": 121,
+    "caught": 0.6198,
+    "healthy with an alarm": 0.1486
+   },
+   "men": {
+    "auc": 0.8017,
+    "patients": 2140,
+    "with sepsis": 132,
+    "caught": 0.5682,
+    "healthy with an alarm": 0.2117
+   }
+  },
+  "B on A": {
+   "under 50": {
+    "auc": 0.7353,
+    "patients": 858,
+    "with sepsis": 72,
+    "caught": 0.9306,
+    "healthy with an alarm": 0.8028
+   },
+   "50 to 69": {
+    "auc": 0.7173,
+    "patients": 1645,
+    "with sepsis": 138,
+    "caught": 0.9275,
+    "healthy with an alarm": 0.7644
+   },
+   "70 and older": {
+    "auc": 0.717,
+    "patients": 1545,
+    "with sepsis": 120,
+    "caught": 0.8917,
+    "healthy with an alarm": 0.8168
+   },
+   "women": {
+    "auc": 0.6882,
+    "patients": 1709,
+    "with sepsis": 132,
+    "caught": 0.8712,
+    "healthy with an alarm": 0.7888
+   },
+   "men": {
+    "auc": 0.7421,
+    "patients": 2339,
+    "with sepsis": 198,
+    "caught": 0.9444,
+    "healthy with an alarm": 0.7954
+   }
+  },
+  "B on B": {
+   "under 50": {
+    "auc": 0.8754,
+    "patients": 947,
+    "with sepsis": 55,
+    "caught": 0.9273,
+    "healthy with an alarm": 0.3621
+   },
+   "50 to 69": {
+    "auc": 0.8562,
+    "patients": 1794,
+    "with sepsis": 116,
+    "caught": 0.8621,
+    "healthy with an alarm": 0.3707
+   },
+   "70 and older": {
+    "auc": 0.8649,
+    "patients": 1256,
+    "with sepsis": 82,
+    "caught": 0.9024,
+    "healthy with an alarm": 0.3884
+   },
+   "women": {
+    "auc": 0.8612,
+    "patients": 1857,
+    "with sepsis": 121,
+    "caught": 0.8678,
+    "healthy with an alarm": 0.3641
+   },
+   "men": {
+    "auc": 0.8645,
+    "patients": 2140,
+    "with sepsis": 132,
+    "caught": 0.9091,
+    "healthy with an alarm": 0.383
+   }
+  }
+ },
+ "controls": {
+  "A": {
+   "labels shuffled": 0.517,
+   "looks ahead": {
+    "difference": 0.0819,
+    "low": 0.0689,
+    "high": 0.0961
+   },
+   "hour alone": 0.695,
+   "hour alone, away": 0.7166,
+   "with the hour": {
+    "difference": 0.0275,
+    "low": 0.0183,
+    "high": 0.0374
+   },
+   "split by hour": {
+    "difference": 0.0328,
+    "low": 0.029,
+    "high": 0.0372
+   },
+   "made-up hospitals, cost of moving": {
+    "difference": -0.0025,
+    "low": -0.0114,
+    "high": 0.0065
+   }
+  },
+  "B": {
+   "labels shuffled": 0.4853,
+   "looks ahead": {
+    "difference": 0.0637,
+    "low": 0.0515,
+    "high": 0.0758
+   },
+   "hour alone": 0.7186,
+   "hour alone, away": 0.6743,
+   "with the hour": {
+    "difference": 0.0092,
+    "low": 0.0027,
+    "high": 0.0166
+   },
+   "split by hour": {
+    "difference": 0.0287,
+    "low": 0.024,
+    "high": 0.0339
+   },
+   "made-up hospitals, cost of moving": {
+    "difference": 0.0088,
+    "low": -0.0002,
+    "high": 0.0186
+   }
+  }
+ },
+ "costs": {
+  "logistic": {
+   "trained on": 475327,
+   "fit, seconds": 5.58,
+   "seconds for 1,000": 0.007
+  },
+  "boosting": {
+   "trained on": 475327,
+   "fit, seconds": 5.87,
+   "seconds for 1,000": 0.004
+  },
+  "network": {
+   "trained on": 475327,
+   "fit, seconds": 85.83,
+   "seconds for 1,000": 0.006
+  },
+  "foundation": {
+   "trained on": 10000,
+   "fit, seconds": 149.39,
+   "seconds for 1,000": 12.102
+  }
+ },
+ "never measured at home": {
+  "share of hours": 0.0145,
+  "as it came": {
+   "auc": 0.7418,
+   "mean probability": 0.10782,
+   "ece": 0.09333
+  },
+  "without EtCO2": {
+   "auc": 0.686,
+   "mean probability": 0.01627,
+   "ece": 0.00275
+  }
+ }
+}

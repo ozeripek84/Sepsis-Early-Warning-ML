@@ -2,13 +2,14 @@
 # if the model orders the patients of the other hospital worse than the floor.
 name: Quality
 on:
-  # On push only after the one test run: the gate scores test patients.
+  push:
+    paths: ["src/**", "pyproject.toml", "uv.lock", ".github/workflows/quality.yml"]
   workflow_dispatch:
 permissions:
   contents: read
 env:
   THREADS: 4
-  FLOOR: "0.60" # AUROC over hours, trained in A, test patients of B
+  FLOOR: "0.79" # AUROC over hours, trained in A, test patients of B
 jobs:
   gate:
     runs-on: ubuntu-24.04
