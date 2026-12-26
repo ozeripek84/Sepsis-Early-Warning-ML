@@ -3,6 +3,21 @@
 **Not medical advice, and not for the care of patients.** An independent portfolio project, not a hospital's or an
 employer's system. The data are real, public and without names; no row of them is in this repository.
 
+## Purpose
+
+- **The problem.** Sepsis is a life-threatening answer of the body to an infection, and treatment works better the earlier it
+  starts. A model can watch every patient every hour. But a hospital often buys a model that learned somewhere else.
+- **The data.** One row is one hour of one patient in intensive care, in two hospitals: vital signs, blood tests, age. The target
+  turns to 1 six hours before the onset of sepsis, and it is rare.
+- **The method.** Models from a rule of the bedside to boosted trees, a recurrent network and a foundation model, learned in one
+  hospital and used in the other. The guest is compared with a local model on the same patients.
+- **What I learned.** A model loses more on the way than the usual check shows, and a few labelled patients do not bring it back.
+
+[walkthrough.ipynb](walkthrough.ipynb) teaches the way there step by step: a first look at the data, the right split, rare labels,
+models from simple to strong, and which measure to trust. `uv run --group notebook jupyter lab walkthrough.ipynb` opens it.
+
+## The question
+
 A model that warns of sepsis is trained in one hospital and used in another. How much worse does it get, are its
 probabilities still right, and how many false alarms does it ring?
 
@@ -331,8 +346,6 @@ uv sync && uv run sepsis train         # gets the data (no account) and trains i
 uv run sepsis visit                    # does it still fit in hospital B? shift, alarms, result
 uv run sepsis serve                    # http://127.0.0.1:8000/docs
 ```
-
-[walkthrough.ipynb](walkthrough.ipynb) tells the project step by step, with charts; `uv run --group notebook jupyter lab walkthrough.ipynb` opens it.
 
 `sepsis recalibrate --patients 200` sets new probabilities and a new cut for B; `sepsis predict folder/` scores `.psv` files
 in the format of the challenge. The service refuses impossible values, warns about values outside the training data and
