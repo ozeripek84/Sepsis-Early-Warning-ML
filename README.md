@@ -332,6 +332,8 @@ uv run sepsis visit                    # does it still fit in hospital B? shift,
 uv run sepsis serve                    # http://127.0.0.1:8000/docs
 ```
 
+[walkthrough.ipynb](walkthrough.ipynb) tells the project step by step, with charts; `uv run --group notebook jupyter lab walkthrough.ipynb` opens it.
+
 `sepsis recalibrate --patients 200` sets new probabilities and a new cut for B; `sepsis predict folder/` scores `.psv` files
 in the format of the challenge. The service refuses impossible values, warns about values outside the training data and
 names what raised a risk. [web/](web) holds a small model with sixteen inputs that runs in a browser without a server
