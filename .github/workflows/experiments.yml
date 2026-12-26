@@ -25,10 +25,6 @@ jobs:
         run: echo "list=$(seq -s, 1 "$SHARES" | sed 's/.*/[&]/')" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
-      - uses: actions/cache@v6
-        with:
-          path: data/*.parquet
-          key: challenge-2019-${{ hashFiles('src/sepsis_warning/data.py') }}
       - name: The data once, not in every job
         run: uv run python -c "from sepsis_warning import data; print([data.load(h).shape for h in 'AB'])"
   run:
@@ -48,10 +44,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
-      - uses: actions/cache@v6
-        with:
-          path: data/*.parquet
-          key: challenge-2019-${{ hashFiles('src/sepsis_warning/data.py') }}
       - run: uv sync --locked ${EXTRA:+--extra "$EXTRA"}
       - run: uv run --no-sync python $SCRIPT $(if [ "$SHARES" -gt 1 ]; then echo "--share $SHARE/$SHARES"; fi)
         timeout-minutes: 330
